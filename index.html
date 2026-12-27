@@ -21,7 +21,7 @@
 <script id="product-schema" type="application/ld+json"></script>
 
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
 --bg: #fdfcfaf0;
@@ -53,13 +53,13 @@ h1, h2, h3 { font-family: 'Noto Serif TC', serif; color: var(--headline); font-w
 .side-menu a.menu-link { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--headline); text-decoration: none; padding: 18px 0; border-bottom: 1px solid #f0ebe1; display: block; letter-spacing: 0.05em; }
 .close-menu { align-self: flex-end; font-size: 28px; background: none; border: none; color: var(--text-light); margin-bottom: 20px; outline: none; cursor: pointer; }
 .promo-bar { background-color: var(--headline); color: white; text-align: center; padding: 8px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 400; }
-.banner-wrapper { position: relative; width: 100%; background-color: var(--bg); padding: 24px 20px; }
-@media (min-width: 768px) { .banner-wrapper { max-width: 900px; margin: 0 auto; padding: 30px 0; } }
-.banner-container { display: grid; width: 100%; cursor: pointer; }
-.banner-slide { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; transition: opacity 1s ease-in-out; object-fit: contain; }
+.banner-wrapper { position: relative; width: 100%; background-color: var(--bg); padding: 0; }
+@media (min-width: 768px) { .banner-wrapper { max-width: 1280px; margin: 0 auto; padding: 0; } }
+.banner-container { display: grid; width: 100%; aspect-ratio: 1080 / 500; cursor: pointer; overflow: hidden; }
+.banner-slide { grid-area: 1 / 1; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; object-fit: cover; object-position: center; display: block; }
 .banner-slide.active { opacity: 1; z-index: 2; }
-.banner-dots { position: absolute; bottom: 35px; left: 0; width: 100%; display: flex; justify-content: center; gap: 8px; z-index: 10; }
-@media (min-width: 768px) { .banner-dots { bottom: 45px; } }
+.banner-dots { position: absolute; bottom: 12px; left: 0; width: 100%; display: flex; justify-content: center; gap: 8px; z-index: 10; }
+@media (min-width: 768px) { .banner-dots { bottom: 18px; } }
 .banner-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
 .banner-dot.active { background: #fff; transform: scale(1.2); }
 .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 12px; padding: 0 16px; }
@@ -67,7 +67,7 @@ h1, h2, h3 { font-family: 'Noto Serif TC', serif; color: var(--headline); font-w
 .list-card { cursor: pointer; display: flex; flex-direction: column; }
 .list-img-box { aspect-ratio: 1/1; background: #fff; overflow: hidden; border-radius: 4px; border: 1px solid #f0ebe1; position: relative; margin-bottom: 10px; }
 .list-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-.list-brand { font-family: 'Playfair Display', serif; font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
+.list-brand { font-family: 'Playfair Display', serif; font-size: 11px; color: var(--text-light); letter-spacing: 0.1em; margin-bottom: 2px; }
 .list-title-en { font-size: 11px; color: #888; font-family: 'Playfair Display', serif; margin-bottom: 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; transition: color 0.3s ease; }
 .list-title { font-size: 13px; font-weight: 500; line-height: 1.4; margin: 0 0 6px 0; color: var(--headline); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: color 0.3s ease; }
 .list-card:hover .list-title, .ranking-card:hover .list-title { color: var(--btn-hover); }
@@ -118,6 +118,12 @@ h1, h2, h3 { font-family: 'Noto Serif TC', serif; color: var(--headline); font-w
   text-decoration: none;
   animation: waPulse 2.8s ease-in-out infinite;
 }
+
+.hktv-checks{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:10px 28px;margin:0 auto 28px;color:rgba(253,252,250,0.92);font-size:14px}
+.hktv-check{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+@media(min-width:640px){.hktv-checks{grid-template-columns:repeat(4,auto);font-size:14.5px}}
+.btn-hktv{background:var(--btn);color:#fff;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;letter-spacing:0.05em;text-decoration:none;text-shadow:none;box-shadow:none;transition:background .3s ease}
+.btn-hktv:hover{background:var(--btn-hover)}
 .sym3d { font-weight: 900; text-shadow: 2px 2px 0 rgba(30,24,20,0.88); }
 .btn-wa-attractive:hover {
   background: var(--btn-hover);
@@ -159,6 +165,22 @@ details[open] .plus-icon { transform: rotate(45deg); }
 
 .journal-card { cursor: pointer; background: #fff; border: 1px solid #efeae1; border-radius: 8px; overflow: hidden; transition: box-shadow 0.3s; }
 .journal-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+.category-nav { max-width: 900px; margin: 0 auto; padding: 20px 12px 6px; text-align: center; }
+.category-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 10px; font-family: 'Gotham', 'Montserrat', sans-serif; }
+.category-link { background: none; border: none; padding: 2px 1px; cursor: pointer; font-family: inherit; font-size: clamp(12px, 3.1vw, 16px); font-weight: 500; letter-spacing: 0.18em; color: var(--headline); white-space: nowrap; border-bottom: 1px solid transparent; transition: color 0.25s ease, border-color 0.25s ease; outline: none; }
+.category-link:hover { color: var(--btn-hover); }
+.category-link.active { color: var(--btn-hover); border-bottom-color: var(--btn); }
+.category-sep { color: var(--btn); font-size: clamp(10px, 2.6vw, 14px); font-weight: 400; user-select: none; }
+@media (min-width: 768px) { .category-nav { padding: 24px 0 8px; } .category-line { gap: 8px 14px; } }
+.menu-categories-toggle { width: 100%; background: none; border: none; border-bottom: 1px solid #f0ebe1; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; color: var(--headline); letter-spacing: 0.05em; text-align: left; outline: none; }
+.menu-categories-arrow { font-size: 13px; color: var(--text-light); transition: transform 0.3s ease; }
+.menu-categories-toggle.open .menu-categories-arrow { transform: rotate(180deg); }
+.menu-categories-list { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.menu-categories-list.open { max-height: 320px; }
+.side-menu a.menu-category-link { font-family: 'Gotham', 'Montserrat', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; color: var(--text-light); text-decoration: none; padding: 12px 0 12px 16px; border-bottom: 1px solid #f7f3ec; display: block; transition: color 0.25s ease; }
+.side-menu a.menu-category-link:hover { color: var(--btn-hover); }
+.side-menu a.menu-category-link.active { color: var(--btn-hover); }
 .journal-tag { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--btn); font-family: 'Playfair Display', serif; }
 </style>
 </head>
@@ -181,10 +203,17 @@ details[open] .plus-icon { transform: rotate(45deg); }
 <div class="flex flex-col flex-grow">
 <a href="javascript:void(0)" class="menu-link" onclick="openPage('home-page')">Home</a>
 <a href="javascript:void(0)" class="menu-link" onclick="openPage('our-story-page')">Our Story</a>
-<a href="javascript:void(0)" class="menu-link" onclick="openPage('products-page')">Products</a>
+<button type="button" class="menu-categories-toggle" id="menuCategoriesToggle" aria-expanded="false" aria-controls="menuCategoriesList" onclick="toggleMenuCategories()">Categories <span class="menu-categories-arrow" aria-hidden="true">▾</span></button>
+<div class="menu-categories-list" id="menuCategoriesList">
+<a href="javascript:void(0)" class="menu-category-link" data-cat="skincare" onclick="categoryClick('skincare')">SKIN CARE</a>
+<a href="javascript:void(0)" class="menu-category-link" data-cat="haircare" onclick="categoryClick('haircare')">HAIR CARE</a>
+<a href="javascript:void(0)" class="menu-category-link" data-cat="bodycare" onclick="categoryClick('bodycare')">BODY CARE</a>
+<a href="javascript:void(0)" class="menu-category-link" data-cat="cosme" onclick="categoryClick('cosme')">COSME</a>
+<a href="javascript:void(0)" class="menu-category-link" data-cat="mind" onclick="categoryClick('mind')">MIND</a>
+</div>
 <div class="text-[13px] text-[#888] uppercase tracking-[0.2em] mt-6 mb-1 font-serif">Brands</div>
 <a href="javascript:void(0)" class="menu-link" onclick="openBrand('soel')">soel</a>
-<a href="javascript:void(0)" class="menu-link" onclick="openBrand('supmile')">Supmile</a>
+<a href="javascript:void(0)" class="menu-link" onclick="openBrand('supmile')">SUPMILE</a>
 <a href="javascript:void(0)" class="menu-link" onclick="openBrand('beige')">beige+</a>
 <a href="javascript:void(0)" class="menu-link" onclick="openBrand('mogans')">MOGANS</a>
 <a href="javascript:void(0)" class="menu-link" onclick="openBrand('anmin')">ANMIN</a>
@@ -207,6 +236,10 @@ coolhousebeauty@gmail.com
 
 <div id="home-page" class="page-sec">
 <div class="promo-bar">Enjoy free shipping on your first purchase!</div>
+
+<nav class="category-nav" aria-label="產品類別">
+<div class="category-line"><button class="category-link" data-cat="skincare" onclick="categoryClick('skincare')">SKIN CARE</button> <span class="category-sep" aria-hidden="true">|</span> <button class="category-link" data-cat="haircare" onclick="categoryClick('haircare')">HAIR CARE</button> <span class="category-sep" aria-hidden="true">|</span> <button class="category-link" data-cat="bodycare" onclick="categoryClick('bodycare')">BODY CARE</button> <span class="category-sep" aria-hidden="true">|</span> <button class="category-link" data-cat="cosme" onclick="categoryClick('cosme')">COSME</button> <span class="category-sep" aria-hidden="true">|</span> <button class="category-link" data-cat="mind" onclick="categoryClick('mind')">MIND</button></div>
+</nav>
 
 <div class="banner-wrapper">
 <section class="banner-container" id="hero-banner">
@@ -237,8 +270,13 @@ coolhousebeauty@gmail.com
 <button onclick="filterList('all', this)" class="product-tab active" data-cat="all">全部產品</button>
 <button onclick="filterList('summer', this)" class="product-tab" data-cat="summer">Best for Summer</button>
 <button onclick="filterList('soel', this)" class="product-tab" data-cat="soel">soel</button>
-<button onclick="filterList('supmile', this)" class="product-tab" data-cat="supmile">Supmile</button>
+<button onclick="filterList('supmile', this)" class="product-tab" data-cat="supmile">SUPMILE</button>
 <button onclick="filterList('beige', this)" class="product-tab" data-cat="beige">beige+</button>
+<button onclick="filterList('skincare', this)" class="product-tab" data-cat="skincare">SKIN CARE</button>
+<button onclick="filterList('haircare', this)" class="product-tab" data-cat="haircare">HAIR CARE</button>
+<button onclick="filterList('bodycare', this)" class="product-tab" data-cat="bodycare">BODY CARE</button>
+<button onclick="filterList('cosme', this)" class="product-tab" data-cat="cosme">COSME</button>
+<button onclick="filterList('mind', this)" class="product-tab" data-cat="mind">MIND</button>
 </div>
 <div id="brand-intro-box" class="container mx-auto max-w-2xl px-6 mb-8 text-center text-[13px] text-[#666] leading-relaxed transition-opacity duration-300">
 嚴選日本高品質護膚選品，為你帶來純淨、低負擔的保養體驗。
@@ -251,9 +289,8 @@ coolhousebeauty@gmail.com
 <p class="text-[14px] tracking-[0.35em] uppercase mb-3" style="color:#b3c1a1">Official Store</p>
 <div style="margin-bottom:16px"><span style="display:inline-block;background:#ffffff;border-radius:999px;padding:9px 20px 7px"><img src="https://i.imgur.com/W5Plkan.png" alt="HKTVmall" style="height:24px;display:block"></span></div>
 <h2 class="text-2xl mb-4" style="color:#fdfcfaf0">COOL HOUSE 已經進駐 HKTVmall</h2>
-<p class="text-[14px] mb-5" style="color:rgba(253,252,250,0.75)">大部分產品可於 HKTVmall 直接落單。</p>
-<p class="text-[12px] mb-7" style="color:rgba(253,252,250,0.55)"><span class="sym3d" style="color:#fff">✓</span> 平台訂單記錄&ensp;<span class="sym3d" style="color:#fff">✓</span> 送貨追蹤&ensp;<span class="sym3d" style="color:#fff">✓</span> 平台退換保障&ensp;<span class="sym3d" style="color:#fff">✓</span> 信用卡付款</p>
-<a href="https://hktvmallredirect.com/QYkYm76Y" target="_blank" class="btn-wa-attractive px-8 py-3 text-[15px]">前往 HKTVmall 店舖 <span class="sym3d">→</span></a>
+<div class="hktv-checks"><span class="hktv-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b3c1a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6L9 17l-5-5"/></svg>平台訂單記錄</span><span class="hktv-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b3c1a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6L9 17l-5-5"/></svg>送貨追蹤</span><span class="hktv-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b3c1a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6L9 17l-5-5"/></svg>平台退換保障</span><span class="hktv-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b3c1a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6L9 17l-5-5"/></svg>信用卡付款</span></div>
+<a href="https://hktvmallredirect.com/QYkYm76Y" target="_blank" rel="noopener" class="btn-hktv px-8 py-3 text-[15px]">前往 HKTVmall 店舖 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a>
 </div>
 </section>
 
@@ -339,9 +376,9 @@ coolhousebeauty@gmail.com
 
 <div id="our-story-page" class="sub-page">
 <div class="container mx-auto max-w-3xl px-5 py-6 pt-10">
-<button onclick="openPage('home-page')" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
+<button onclick="goBack()" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-返回首頁
+<span class="back-label">返回首頁</span>
 </button>
 <div class="bg-white border border-[#efeae1] rounded-lg shadow-sm overflow-hidden">
   <div class="w-full max-h-[350px] bg-[#f5f2ec] overflow-hidden flex justify-center items-center">
@@ -362,9 +399,9 @@ coolhousebeauty@gmail.com
 
 <div id="products-page" class="sub-page">
 <div class="container mx-auto max-w-5xl px-5 py-6 pt-10">
-<button onclick="openPage('home-page')" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
+<button onclick="goBack()" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-返回首頁
+<span class="back-label">返回首頁</span>
 </button>
 <div class="text-center mb-8">
 <h2 class="text-3xl font-serif">All Products</h2>
@@ -376,9 +413,9 @@ coolhousebeauty@gmail.com
 
 <div id="reviews-page" class="sub-page">
 <div class="container mx-auto max-w-4xl px-5 py-6 pt-10">
-<button onclick="openPage('home-page')" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
+<button onclick="goBack()" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-返回首頁
+<span class="back-label">返回首頁</span>
 </button>
 <h2 class="text-3xl text-center mb-8 font-serif">Customer Reviews</h2>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -403,9 +440,9 @@ coolhousebeauty@gmail.com
 
 <div id="faq-page" class="sub-page">
 <div class="container mx-auto max-w-3xl px-5 py-6 pt-10">
-<button onclick="openPage('home-page')" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
+<button onclick="goBack()" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-返回首頁
+<span class="back-label">返回首頁</span>
 </button>
 <h2 class="text-3xl text-center mb-10 font-serif">FAQ</h2>
 <div class="space-y-4">
@@ -447,7 +484,7 @@ coolhousebeauty@gmail.com
 <script>
 const PRODUCTS = [
 {
-id: "anmin-kombucha", brand: "ANMIN", nameEn: "RECOVERY KOMBUCHA", nameZh: "安眠恢復康普茶 15包入", category: "all, summer",
+id: "anmin-kombucha", brand: "ANMIN", nameEn: "RECOVERY KOMBUCHA", nameZh: "安眠恢復康普茶 15包入", category: "all, summer, mind",
 badge: "無咖啡因｜無藥物依賴｜500mg GABA｜1000億益生菌｜日本製造", price: "HK$ 318",
 images: ["https://i.imgur.com/cOfiLmb.png","https://i.imgur.com/k4GmQlW.png","https://i.imgur.com/kyIwuYX.png","https://i.imgur.com/L7Pejl0.png"],
 shortIntro: "睡前一杯，於夜間黃金期完成「腸道 ✕ 睡眠 ✕ 美肌」三重修復<br><br>來自日本的 ANMIN（意為「安眠」），是專為高壓、忙碌的都市人設計的夜間修復飲品。完美融合「深度睡眠」、「腸道微生態」與「美肌抗氧」，無咖啡因、無藥物依賴，以淡淡天然酸甜風味，為你舒緩一日累積的疲勞。",
@@ -458,7 +495,7 @@ ingredients: "GABA (500mg)、乳酸菌 EC-12 (1,000億個)、106種植物發酵�
 specs: "◆ 規格：15包入 / 盒<br>◆ 產地：日本 (Made in Japan)<br>◆ 特性：零咖啡因 (Caffeine-free)、無藥物依賴<br>◆ 注意事項：請存放於陰涼乾燥處，避免陽光直射；孕婦或正服藥人士建議先諮詢醫師。"
 },
 {
-id: "soel-oil", brand: "soel", nameEn: "LIVING-OIL Organic Sesame oil", nameZh: "有機芝麻修護油 60mL", category: "soel",
+id: "soel-oil", brand: "soel", nameEn: "LIVING-OIL Organic Sesame oil", nameZh: "有機芝麻修護油 60mL", category: "soel, skincare",
 badge: "USDA 有機認證｜敏感肌適用｜導入修護｜低刺激護理", price: "HK$ 398",
 images: ["https://i.imgur.com/2yqgpfV.jpeg","https://i.imgur.com/kRowcMq.png","https://i.imgur.com/F1xydoY.png","https://i.imgur.com/Ria4vms.png","https://i.imgur.com/q7xg4jL.png","https://i.imgur.com/9RnYa2n.png","https://i.imgur.com/H7ojgz6.png"],
 shortIntro: "以油養膚，回歸肌膚原有平衡<br><br>soel 的經典護膚油，以珍貴「一番搾」低溫冷壓芝麻油為基底，保留豐富芝麻素與天然維他命 E，為肌膚帶來深層而低負擔的滋養。<br>細緻輕盈的質地，能迅速融入肌膚，特別適合作為洗臉後第一步的導入護理，幫助後續保養更貼合吸收，讓肌膚回復柔軟、穩定與透亮狀態。<br>揉合天然植物精油，散發淡雅柑橘與木質香氣，讓每日護膚成為放鬆而療療的時刻。",
@@ -469,7 +506,7 @@ ingredients: "Sesamum Indicum (Sesame) Seed Oil, Citrus Aurantium Bergamia (Berg
 specs: "◆ 容量：60mL<br>◆ 製造國家：日本<br>◆ 保存期限：未開啟 2 年｜開啟後建議 1 年內使用完畢<br>◆ 注意事項：請避免使用於傷口或紅腫部位"
 },
 {
-id: "soel-soap", brand: "soel", nameEn: "LIVING-OIL SOAP Golden Lime", nameZh: "金青檸熟成生皂 100mL", category: "soel",
+id: "soel-soap", brand: "soel", nameEn: "LIVING-OIL SOAP Golden Lime", nameZh: "金青檸熟成生皂 100mL", category: "soel, skincare",
 badge: "USDA 有機認證｜潔面・面膜兩用｜天然維他命 C｜低刺激潔淨", price: "HK$ 258",
 images: ["https://i.imgur.com/rrtDoU5.png","https://i.imgur.com/9B4U7LL.png","https://i.imgur.com/VlnGArd.png","https://i.imgur.com/MxkuxLn.png","https://i.imgur.com/EakAu5Q.png","https://i.imgur.com/Rrfmncq.png","https://i.imgur.com/j4pvROR.png"],
 shortIntro: "洗淨同時，保留肌膚需要的水分與柔軟度",
@@ -480,7 +517,7 @@ ingredients: "Water, Potassium Soap Base, Sucrose, Glycerin, Alcohol, Olea Europ
 specs: "◆ 容量：100mL<br>◆ 製造國家：日本"
 },
 {
-id: "soel-cleansing-gel", brand: "soel", nameEn: "LIVING-OIL CLEANSING GEL", nameZh: "植萃彈力卸妝凝膠 150mL", category: "soel",
+id: "soel-cleansing-gel", brand: "soel", nameEn: "LIVING-OIL CLEANSING GEL", nameZh: "植萃彈力卸妝凝膠 150mL", category: "soel, skincare",
 badge: "卸妝同時保濕｜溫和潔淨毛孔｜植睫毛適用｜低刺激護理", price: "HK$ 328",
 images: ["https://i.imgur.com/jjuWdj1.png","https://i.imgur.com/WFH5iyV.png"],
 shortIntro: "卸淨彩妝，同時維持肌膚柔軟與水潤感",
@@ -491,7 +528,7 @@ ingredients: "Water, Propanediol, PEG-20 Glyceryl Triisostearate, PEG-7 Glyceryl
 specs: "◆ 容量：150mL<br>◆ 製造國家：日本"
 },
 {
-id: "soel-serum", brand: "soel", nameEn: "LIVING-OIL SERUM", nameZh: "植萃修復全效精華液 60mL", category: "soel, summer",
+id: "soel-serum", brand: "soel", nameEn: "LIVING-OIL SERUM", nameZh: "植萃修復全效精華液 60mL", category: "soel, summer, skincare",
 badge: "多效修護｜高保濕精華｜植物成分｜敏感肌適用", price: "HK$ 528",
 images: ["https://i.imgur.com/k52u08j.png","https://i.imgur.com/nVv83Zh.png","https://i.imgur.com/tlhRsLv.png","https://i.imgur.com/Mh4vIvi.png","https://i.imgur.com/TesHWqh.png"],
 shortIntro: "為肌膚注入水分與柔軟彈性",
@@ -502,7 +539,7 @@ ingredients: "Water, Propanediol, Glycerin, Argania Spinosa Kernel Oil, Sesamum 
 specs: "◆ 容量：60mL<br>◆ 製造國家：日本"
 },
 {
-id: "soel-cream", brand: "soel", nameEn: "LIVING-OIL CREAM", nameZh: "植萃滋養修護面霜 50g", category: "soel",
+id: "soel-cream", brand: "soel", nameEn: "LIVING-OIL CREAM", nameZh: "植萃滋養修護面霜 50g", category: "soel, skincare",
 badge: "真空保鮮｜天然來源 99%｜深層鎖水｜敏感肌適用", price: "HK$ 428",
 images: ["https://i.imgur.com/7rVhKU0.png","https://i.imgur.com/SUs6HbZ.png","https://i.imgur.com/A5GvMxE.png"],
 shortIntro: "柔軟包覆肌膚，維持長時間水潤與穩定感",
@@ -513,7 +550,7 @@ ingredients: "Water, Sesamum Indicum (Sesame) Seed Oil, Glycerin, Propylene Glyc
 specs: "◆ 容量：50g<br>◆ 製造國家：日本"
 },
 {
-id: "soel-hair-oil", brand: "soel", nameEn: "LIVING-OIL Floral Lily Musk Hair Oil", nameZh: "百合麝香護髮油 30mL", category: "soel",
+id: "soel-hair-oil", brand: "soel", nameEn: "LIVING-OIL Floral Lily Musk Hair Oil", nameZh: "百合麝香護髮油 30mL", category: "soel, haircare",
 badge: "100% 天然植物成分｜深層修護｜日系束感造型｜高級香韻", price: "HK$ 368",
 images: ["https://i.imgur.com/D3UWrPy.png"],
 shortIntro: "為髮絲注入柔軟光澤與細緻香氣",
@@ -524,18 +561,73 @@ ingredients: "Aleurites Moluccanus Seed Oil, Oryza Sativa (Rice) Bran Oil, Simmo
 specs: "◆ 容量：30mL<br>◆ 製造國家：日本"
 },
 {
-id: "soel-hand-cream", brand: "soel", nameEn: "Powdery Wood Hand Cream", nameZh: "溫潤木質護手霜 50g", category: "soel",
+id: "soel-hair-oil-bergamot", brand: "soel", nameEn: "LIVING-OIL FOR HAIR Floral Bergamot (SMOOTH)", nameZh: "花香佛手柑護髮油 30mL", category: "soel, haircare",
+badge: "100% 植物來源成分｜輕盈清爽型｜撫平毛躁｜花香佛手柑香調", price: "HK$ 368",
+images: ["https://i.imgur.com/cWczF3X.jpg","https://i.imgur.com/zD3wpKX.jpg","https://i.imgur.com/kX34aiW.jpg","https://i.imgur.com/y3qj3Zc.jpg","https://i.imgur.com/ymOOVds.jpg","https://i.imgur.com/Wt0wIbI.jpg"],
+shortIntro: "輕盈包覆髮絲，柔順而不厚重",
+mainEffects: "修護乾燥受損 ✧ 撫平毛躁蓬鬆 ✧ 提升髮絲光澤 ✧ 輕盈柔順",
+features: "✦ 輕盈清爽質地<br>SMOOTH 清爽型配方，嚴選天然植物油調配，質地輕盈不厚重，細軟髮與偏好清爽感者皆適合。<br><br>✦ 植物油由內而外護髮<br>澳洲堅果油補充髮絲所需成分，米糠油平滑髮絲表面，荷荷巴油滲透保濕，植物角鯊烷輕盈包覆，減少水分流失。<br><br>✦ 修護燙染乾燥<br>為電燙、染髮後乾燥受損的髮絲補充潤澤與柔軟度，抑制毛躁與蓬鬆，回復順滑易梳的觸感。<br><br>✦ 花香佛手柑香調<br>玫瑰天竺葵的花香融合依蘭的濃郁異國氣息，佛手柑與葡萄柚帶來清新明亮，廣藿香增添深度層次。頭髮以外，乾燥季節亦可作身體保濕之用。",
+usage: "取適量於掌心搓勻，均勻塗抹於髮尾與髮絲；免沖洗護理可於毛巾抹乾頭髮後使用。",
+ingredients: "Macadamia Ternifolia Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Oryza Sativa (Rice) Bran Oil, Squalane, Hydrogenated Farnesene, Citrus Paradisi (Grapefruit) Peel Oil, Citrus Aurantium Amara (Bitter Orange) Flower Oil, Cananga Odorata Flower Oil, Pogostemon Cablin Oil, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Tocopherol",
+specs: "◆ 容量：30mL<br>◆ 製造國家：日本"
+},
+{
+id: "soel-hand-cream", brand: "soel", nameEn: "Powdery Wood Hand Cream", nameZh: "溫潤木質護手霜 50g", category: "soel, bodycare",
 badge: "冷壓一番榨基底｜潤而不黏｜添加煙醯胺｜木質花香調", price: "HK$ 198",
 images: ["https://i.imgur.com/9zIoCxl.png","https://i.imgur.com/GBEajHT.png","https://i.imgur.com/zVKwiRk.png"],
 shortIntro: "潤而不膩，獨家層次香調",
 mainEffects: "深層潤澤 ✧ 彈潤修護 ✧ 撫平手部細紋 ✧ 舒緩放鬆",
-features: "✦ 美容液級煙酰胺<br>加入備受矚目的煙酰胺與當歸根萃取，於滋潤同時平整手部紋理，改善暗沉與粗糙，並非一般保濕護手霜可比。<br><br>✦ 內滋潤・外清爽<br>一番搾植物油於內層深層鎖水，表面保持絲滑不黏膩。<br><br>✦ 多重珍稀植物油<br>卡凱油、猴麵包樹油、澳洲堅果油與國王芝麻油全方位守護手部肌膚，預防乾燥龜裂，回復含水彈力。<br><br>✦ 檜木麝香和風香調<br>前調佛手柑，中調檜木與松木如置身森林浴，後調為黃葵子木質麝香，呈現高級溫泉旅館般的療癒香氣。",
+features: "✦ 美容液級煙酰胺<br>加入備受矚目的煙酰胺與當歸根萃取，於滋潤同時平整手部紋理，改善暗沉與粗糙，並非一般保濕護手霜可比。<br><br>✦ 內滋潤・外清爽<br>一番搾植物油於內層深層鎖水，表面保持絲滑不黏膩。<br><br>✦ 多重珍稀植物油<br>卡凱油、猴麵包樹油、澳洲堅果油與國王芝麻油全方位守護手部肌膚，預防乾燥龜裂，回復含水彈力。<br><br>✦ Powdery Wood 溫潤木質香調<br>前調為佛手柑、柑橘與苦橙的清新柑橘香，中調薰衣草與百合交織出優雅花香，後調雪松與廣藿香沉澱為溫潤木質餘韻，如置身繁花庭園，柔和而療癒。",
 usage: "取適量護手霜均勻塗抹雙手。",
+ingredients: "Water, Butylene Glycol, Isopropyl Myristate, C9-12 Alkane, Bis-PEG-15 Methyl Ether Dimethicone, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Citrus Nobilis (Mandarin Orange) Peel Oil, Citrus Aurantium Amara (Bitter Orange) Peel Oil, Lavandula Angustifolia (Lavender) Oil, Juniperus Virginiana Oil, Pogostemon Cablin (Patchouli) Oil, Lilium Candidum Flower Extract, Caryodendron Orinocense Seed Oil, Adansonia Digitata Seed Oil, Macadamia Ternifolia Seed Oil, Opuntia Ficus-Indica Seed Oil, Sesamum Indicum (Sesame) Seed Oil, Rosmarinus Officinalis (Rosemary) Leaf Extract, Coix Lacryma-Jobi Ma-yuen Seed Extract, Aloe Barbadensis Leaf Extract, Tussilago Farfara (Coltsfoot) Flower Extract, Angelica Acutiloba Root Extract, Artemisia Capillaris Flower Extract, Eugenia Caryophyllus (Clove) Flower Extract, Dipotassium Glycyrrhizate, Niacinamide, Glyceryl Caprylate, Dimethicone, Sodium Hydroxide, Hydrogenated Lecithin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Phenoxyethanol",
+specs: "◆ 容量：50g<br>◆ 製造國家：日本"
+},
+{
+id: "soel-hand-cream-jasmine-tea", brand: "soel", nameEn: "LIVING-OIL HAND CREAM Jasmine Tea", nameZh: "茉莉茶香護手霜 50g", category: "soel, bodycare",
+badge: "一番搾植物油基底｜潤而不黏｜添加煙酰胺｜茉莉茶香調", price: "HK$ 198",
+images: ["https://i.imgur.com/4LBHSaP.jpeg","https://i.imgur.com/GABX1bp.jpeg","https://i.imgur.com/9AMGtdk.jpeg","https://i.imgur.com/Ck3Hn6h.jpeg","https://i.imgur.com/k7KBlfo.jpeg","https://i.imgur.com/F6dZS8D.jpeg","https://i.imgur.com/xfDfEuT.jpeg"],
+shortIntro: "清爽不黏膩，輕盈滋潤雙手",
+mainEffects: "深層潤澤 ✧ 柔軟水潤 ✧ 快速吸收 ✧ 舒緩放鬆",
+features: "✦ 一番搾植物油滋潤<br>以 soel 招牌芝麻油為核心，配合仙人掌油、澳洲堅果油、猴麵包樹油與卡凱油等一番搾植物油，深入滋潤雙手，改善乾燥粗糙。<br><br>✦ 內滋潤・外清爽<br>輕盈質地延展順滑，快速吸收，表面清爽不黏膩，塗抹後即可如常工作。<br><br>✦ 煙酰胺與當歸根萃取<br>添加煙酰胺與當歸根萃取，調理手部肌膚紋理，預防乾燥引致的粗糙與不適。<br><br>✦ 茉莉茶香調<br>茉莉的濃郁花香，融合檀香的溫暖與薰衣草的清新草本氣息，如一杯茉莉茶般清雅療癒。香氣全由天然精油調配。",
+usage: "取適量護手霜均勻塗抹雙手，乾燥部位如指甲邊緣與關節可加強塗抹。",
+ingredients: "Water, Butylene Glycol, Isopropyl Myristate, C9-12 Alkane, Bis-PEG-15 Methyl Ether Dimethicone, Jasminum Officinale (Jasmine) Oil, Santalum Album (Sandalwood) Oil, Lavandula Angustifolia (Lavender) Oil, Caryodendron Orinocense Seed Oil, Adansonia Digitata Seed Oil, Macadamia Ternifolia Seed Oil, Opuntia Ficus-Indica Seed Oil, Sesamum Indicum (Sesame) Seed Oil, Rosmarinus Officinalis (Rosemary) Leaf Extract, Coix Lacryma-Jobi Ma-yuen Seed Extract, Aloe Barbadensis Leaf Extract, Tussilago Farfara (Coltsfoot) Flower Extract, Angelica Acutiloba Root Extract, Artemisia Capillaris Flower Extract, Eugenia Caryophyllus (Clove) Flower Extract, Dipotassium Glycyrrhizate, Niacinamide, Glyceryl Caprylate, Dimethicone, Sodium Hydroxide, Hydrogenated Lecithin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Phenoxyethanol",
+specs: "◆ 容量：50g<br>◆ 製造國家：日本"
+},
+{
+id: "soel-hand-cream-white-sandalwood", brand: "soel", nameEn: "LIVING-OIL HAND CREAM White Sandalwood", nameZh: "白檀香護手霜 50g", category: "soel, bodycare",
+badge: "一番搾植物油基底｜潤而不黏｜添加煙酰胺｜白檀香調", price: "HK$ 198",
+images: ["https://i.imgur.com/dUP3jZF.jpeg","https://i.imgur.com/0kdLh5r.jpeg","https://i.imgur.com/R5S6Iit.jpeg","https://i.imgur.com/nwMjdTx.jpeg","https://i.imgur.com/2UrYF7J.jpeg","https://i.imgur.com/c71A7Lc.jpeg","https://i.imgur.com/wXHUZJT.jpeg"],
+shortIntro: "清爽不黏膩，輕盈滋潤雙手",
+mainEffects: "深層潤澤 ✧ 柔軟水潤 ✧ 快速吸收 ✧ 舒緩放鬆",
+features: "✦ 一番搾植物油滋潤<br>以 soel 招牌芝麻油為核心，配合仙人掌油、澳洲堅果油、猴麵包樹油與卡凱油等一番搾植物油，深入滋潤雙手，改善乾燥粗糙。<br><br>✦ 內滋潤・外清爽<br>輕盈質地延展順滑，快速吸收，表面清爽不黏膩，塗抹後即可如常工作。<br><br>✦ 煙酰胺與當歸根萃取<br>添加煙酰胺與當歸根萃取，調理手部肌膚紋理，預防乾燥引致的粗糙與不適。<br><br>✦ 白檀香調<br>白檀與黃葵籽的溫暖木質香，融合茉莉、百合與白玉蘭的豐富花香，溫暖沉穩而優雅。香氣全由天然精油調配，雙手輕動之間柔柔散開。",
+usage: "取適量護手霜均勻塗抹雙手，乾燥部位如指甲邊緣與關節可加強塗抹。",
+ingredients: "Water, Butylene Glycol, Isopropyl Myristate, C9-12 Alkane, Bis-PEG-15 Methyl Ether Dimethicone, Santalum Album (Sandalwood) Oil, Jasminum Officinale (Jasmine) Oil, Lilium Candidum Flower Extract, Abelmoschus Manihot Seed Oil, Magnolia Alba Flower Oil, Caryodendron Orinocense Seed Oil, Adansonia Digitata Seed Oil, Macadamia Ternifolia Seed Oil, Opuntia Ficus-Indica Seed Oil, Sesamum Indicum (Sesame) Seed Oil, Rosmarinus Officinalis (Rosemary) Leaf Extract, Coix Lacryma-Jobi Ma-yuen Seed Extract, Aloe Barbadensis Leaf Extract, Tussilago Farfara (Coltsfoot) Flower Extract, Angelica Acutiloba Root Extract, Artemisia Capillaris Flower Extract, Eugenia Caryophyllus (Clove) Flower Extract, Dipotassium Glycyrrhizate, Niacinamide, Glyceryl Caprylate, Dimethicone, Sodium Hydroxide, Hydrogenated Lecithin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Phenoxyethanol",
+specs: "◆ 容量：50g<br>◆ 製造國家：日本"
+},
+{
+id: "soel-hand-cream-hinoki-musk", brand: "soel", nameEn: "LIVING-OIL HAND CREAM Hinoki Musk", nameZh: "檜木麝香護手霜 50g", category: "soel, bodycare",
+badge: "一番搾植物油基底｜潤而不黏｜添加煙酰胺｜檜木麝香調", price: "HK$ 198",
+images: ["https://i.imgur.com/ZsNZhcu.jpeg","https://i.imgur.com/zYhQijG.jpeg","https://i.imgur.com/F7NdxtD.jpeg","https://i.imgur.com/uYypBGZ.jpeg","https://i.imgur.com/RoZK6sZ.jpeg","https://i.imgur.com/qX7oEOH.jpeg","https://i.imgur.com/iRxe0RM.jpeg","https://i.imgur.com/pCbGip9.jpeg","https://i.imgur.com/957Dy80.jpeg"],
+shortIntro: "清爽不黏膩，輕盈滋潤雙手",
+mainEffects: "深層潤澤 ✧ 柔軟水潤 ✧ 快速吸收 ✧ 舒緩放鬆",
+features: "✦ 一番搾植物油滋潤<br>以 soel 招牌芝麻油為核心，配合仙人掌油、澳洲堅果油、猴麵包樹油與卡凱油等一番搾植物油，深入滋潤雙手，改善乾燥粗糙。<br><br>✦ 內滋潤・外清爽<br>輕盈質地延展順滑，快速吸收，表面清爽不黏膩，塗抹後即可如常工作。<br><br>✦ 煙酰胺與當歸根萃取<br>添加煙酰胺與當歸根萃取，調理手部肌膚紋理，預防乾燥引致的粗糙與不適。<br><br>✦ 檜木麝香和風香調<br>前調佛手柑，中調檜木與松木如置身森林浴，後調為黃葵籽木質麝香，沉穩療癒。香氣全由天然精油調配，雙手輕動之間柔柔散開。",
+usage: "取適量護手霜均勻塗抹雙手，乾燥部位如指甲邊緣與關節可加強塗抹。",
 ingredients: "Water, Butylene Glycol, Isopropyl Myristate, C9-12 Alkane, Bis-PEG-15 Methyl Ether Dimethicone, Chamaecyparis Obtusa Oil, Abelmoschus Manihot Seed Oil, Pinus Sylvestris Leaf Oil, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Caryodendron Orinocense Seed Oil, Adansonia Digitata Seed Oil, Macadamia Ternifolia Seed Oil, Opuntia Ficus-Indica Seed Oil, Sesamum Indicum (Sesame) Seed Oil, Rosmarinus Officinalis (Rosemary) Leaf Extract, Coix Lacryma-Jobi Ma-yuen Seed Extract, Aloe Barbadensis Leaf Extract, Tussilago Farfara (Coltsfoot) Flower Extract, Angelica Acutiloba Root Extract, Artemisia Capillaris Flower Extract, Eugenia Caryophyllus (Clove) Flower Extract, Dipotassium Glycyrrhizate, Niacinamide, Glyceryl Caprylate, Dimethicone, Sodium Hydroxide, Hydrogenated Lecithin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Phenoxyethanol",
 specs: "◆ 容量：50g<br>◆ 製造國家：日本"
 },
 {
-id: "soel-starter-kit", brand: "soel", nameEn: "LIVING-OIL Starter Kit", nameZh: "體驗旅行組合 Starter Kit", category: "soel",
+id: "soel-body-cream-lily-musk", brand: "soel", nameEn: "LIVING-OIL BODY CREAM Lily Musk", nameZh: "百合麝香身體乳霜 250g", category: "soel, bodycare",
+badge: "六種植物油｜植物發酵美容成分｜全身滋潤｜百合麝香香調", price: "HK$ 298",
+images: ["https://i.imgur.com/llDnQo6.jpeg"],
+shortIntro: "植物油與發酵成分，滋潤全身肌膚",
+mainEffects: "深層滋潤 ✧ 柔軟肌膚 ✧ 改善乾燥 ✧ 舒緩放鬆",
+features: "✦ 六種植物油滋潤<br>以芝麻油為基底，配合仙人掌油、卡凱油、猴麵包樹油、荷荷巴油與澳洲堅果油，豐富滋潤全身肌膚，改善乾燥粗糙。<br><br>✦ 植物發酵美容成分<br>添加豆乳發酵成分與米糠發酵萃取，於滋潤同時調理肌膚狀態，令膚觸柔軟細滑。<br><br>✦ 百合麝香香調<br>百合的清雅花香融合玫瑰天竺葵的華麗氣息，柔和麝香層層交疊，呈現高雅細緻的香韻。",
+usage: "取適量均勻塗抹全身肌膚，乾燥部位可加強塗抹。",
+ingredients: "Water, Squalane, Propanediol, Glycerin, Ethylhexyl Palmitate, Butylene Glycol, Rice Bran Ferment Extract, Soymilk Ferment Filtrate, Ceramide NP, Sesamum Indicum (Sesame) Seed Oil, Adansonia Digitata Seed Oil, Opuntia Ficus-Indica Seed Oil, Caryodendron Orinocense Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Macadamia Ternifolia Seed Oil, Lilium Candidum Flower Extract, Pelargonium Graveolens Oil, Citrus Grandis (Grapefruit) Peel Oil, Abelmoschus Manihot Seed Oil, Sorbitan Isostearate, Polysorbate 60, Glycosyl Trehalose, Hydrogenated Starch Hydrolysate, Potassium Hydroxide, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Xanthan Gum, Ethylhexylglycerin, Sodium Chloride, Carbomer, Phenoxyethanol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Hydrogenated Rapeseed Alcohol, Tocopherol",
+specs: "◆ 容量：250g<br>◆ 製造國家：日本"
+},
+{
+id: "soel-starter-kit", brand: "soel", nameEn: "LIVING-OIL Starter Kit", nameZh: "體驗旅行組合 Starter Kit", category: "soel, skincare",
 badge: "有機保養入門｜奢華旅行組｜附專屬品牌收納包｜禮盒包裝", price: "HK$ 528",
 images: ["https://i.imgur.com/IbNErbN.jpeg","https://i.imgur.com/fqcWygh.jpeg"],
 shortIntro: "一組體驗「卸妝、洗顏、潤澤」奢華有機保養",
@@ -546,7 +638,7 @@ ingredients: "請參考各產品全成份標示。",
 specs: "◆ 套裝內容：3 件保養單品 + 品牌收納包<br>◆ 製造國家：日本"
 },
 {
-id: "soel-delicate-wash", brand: "soel", nameEn: "LIVING-OIL DELICATE Intimate Cleansing Mousse", nameZh: "私密專用潔膚慕斯 100mL", category: "soel",
+id: "soel-delicate-wash", brand: "soel", nameEn: "LIVING-OIL DELICATE Intimate Cleansing Mousse", nameZh: "私密專用潔膚慕斯 100mL", category: "soel, bodycare",
 badge: "弱酸性護理｜有機原生芝麻油｜物理性濃密彈力慕斯｜清新花柑橘調", price: "HK$ 218",
 images: ["https://i.imgur.com/oiL3c5n.jpeg","https://i.imgur.com/1aeoV59.jpeg","https://i.imgur.com/747y9mJ.jpeg"],
 shortIntro: "溫柔洗淨，弱酸性專屬護理",
@@ -557,7 +649,7 @@ ingredients: "Water, Glycerin, Potassium Cocoyl Glutamate, Lauramidopropyl Betai
 specs: "◆ 容量：100mL<br>◆ 製造國家：日本"
 },
 {
-id: "soel-delicate-oil", brand: "soel", nameEn: "LIVING-OIL DELICATE Intimate Care Oil", nameZh: "私密柔嫩護理油 30mL", category: "soel",
+id: "soel-delicate-oil", brand: "soel", nameEn: "LIVING-OIL DELICATE Intimate Care Oil", nameZh: "私密柔嫩護理油 30mL", category: "soel, bodycare",
 badge: "醫師監修｜ACO 有機認證｜改善暗沉與乾燥｜VIO 脫毛後修護", price: "HK$ 389",
 images: ["https://i.imgur.com/IywaW0Y.jpeg","https://i.imgur.com/DRzBVzD.jpeg","https://i.imgur.com/Ov1MZLj.jpeg","https://i.imgur.com/cgfxSgr.jpeg","https://i.imgur.com/dyGcqa7.jpeg"],
 shortIntro: "醫學專家監修 ✕ 全球頂級 ACO 有機認證",
@@ -568,7 +660,7 @@ ingredients: "Sesamum Indicum (Sesame) Seed Oil, Adansonia Digitata Seed Oil, Ca
 specs: "◆ 容量：30mL<br>◆ 製造國家：日本"
 },
 {
-id: "supmile-cleansing-milk", brand: "Supmile", nameEn: "Cleansing Milk", nameZh: "植物滋潤卸妝乳 120mL", category: "supmile",
+id: "supmile-cleansing-milk", brand: "SUPMILE", nameEn: "Cleansing Milk", nameZh: "植物滋潤卸妝乳 120mL", category: "supmile, skincare",
 badge: "100% 天然成分｜卸妝同時保濕｜敏感肌適用｜7 大無添加", price: "HK$ 268",
 images: ["https://i.imgur.com/MtKl10O.png","https://i.imgur.com/hkvAibi.png"],
 shortIntro: "溫和卸淨彩妝，同時守護肌膚水分平衡",
@@ -579,7 +671,7 @@ ingredients: "Water, Oryza Sativa (Rice) Bran Oil, Helianthus Annuus (Sunflower)
 specs: "◆ 容量：120mL<br>◆ 製造國家：日本"
 },
 {
-id: "supmile-powder-wash", brand: "Supmile", nameEn: "Powder Wash", nameZh: "天然酵素洗顏粉 60g", category: "supmile, summer",
+id: "supmile-powder-wash", brand: "SUPMILE", nameEn: "Powder Wash", nameZh: "天然酵素洗顏粉 60g", category: "supmile, summer, skincare",
 badge: "100% 天然成分｜溫和酵素潔面｜毛孔角質護理｜7 大無添加", price: "HK$ 218",
 images: ["https://i.imgur.com/Rd0xoYR.png","https://i.imgur.com/l2NpulU.png","https://i.imgur.com/ULXYxwr.png"],
 shortIntro: "溫和帶走老廢角質，回復細緻透亮肌膚",
@@ -590,7 +682,7 @@ ingredients: "Zea Mays (Corn) Starch, Solanum Tuberosum (Potato) Starch, Potassi
 specs: "◆ 容量：60g<br>◆ 製造國家：日本"
 },
 {
-id: "supmile-moist-water", brand: "Supmile", nameEn: "Moist Water", nameZh: "植物保濕化妝水 120mL", category: "supmile, summer",
+id: "supmile-moist-water", brand: "SUPMILE", nameEn: "Moist Water", nameZh: "植物保濕化妝水 120mL", category: "supmile, summer, skincare",
 badge: "100% 天然成分｜天然神經醯胺｜CICA 積雪草｜7 大無添加", price: "HK$ 258",
 images: ["https://i.imgur.com/Xvt1Z6g.png","https://i.imgur.com/jXWcZyp.png"],
 shortIntro: "為肌膚補充水分，回復穩定柔軟狀態",
@@ -601,7 +693,7 @@ ingredients: "Water, Glycerin, Propanediol, Pentylene Glycol, Punica Granatum Fr
 specs: "◆ 容量：120mL<br>◆ 製造國家：日本"
 },
 {
-id: "supmile-moist-veil-cream", brand: "Supmile", nameEn: "Moist Veil Cream", nameZh: "保濕鎖水乳液 50mL", category: "supmile",
+id: "supmile-moist-veil-cream", brand: "SUPMILE", nameEn: "Moist Veil Cream", nameZh: "保濕鎖水乳液 50mL", category: "supmile, skincare",
 badge: "100% 天然成分｜乳液狀面霜｜長效鎖水｜7 大無添加", price: "HK$ 278",
 images: ["https://i.imgur.com/D05FCqL.png","https://i.imgur.com/XkK6MtJ.png"],
 shortIntro: "輕盈包覆肌膚，維持長時間水潤與柔軟感",
@@ -612,7 +704,7 @@ ingredients: "Water, Glycerin, Simmondsia Chinensis (Jojoba) Seed Oil, Squalane,
 specs: "◆ 容量：50mL<br>◆ 製造國家：日本"
 },
 {
-id: "supmile-body-care-milk", brand: "Supmile", nameEn: "BODY CARE MILK", nameZh: "植萃全效潤膚乳 200mL", category: "supmile",
+id: "supmile-body-care-milk", brand: "SUPMILE", nameEn: "BODY CARE MILK", nameZh: "植萃全效潤膚乳 200mL", category: "supmile, bodycare",
 badge: "100% 天然成分｜全身保濕修護｜敏感肌適用｜7 大無添加", price: "HK$ 248",
 images: ["https://i.imgur.com/MMtA9zy.png"],
 shortIntro: "為肌膚帶來柔軟而低負擔的每日保濕",
@@ -623,7 +715,7 @@ ingredients: "Water, Propanediol, Olea Europaea (Olive) Fruit Oil, Helianthus An
 specs: "◆ 容量：200mL<br>◆ 製造國家：日本"
 },
 {
-id: "supmile-bc-oil", brand: "Supmile", nameEn: "Botanical Care Oil BC", nameZh: "植物修護美容油 30mL（亮白修護型）", category: "supmile, summer",
+id: "supmile-bc-oil", brand: "SUPMILE", nameEn: "Botanical Care Oil BC", nameZh: "植物修護美容油 30mL（亮白修護型）", category: "supmile, summer, skincare",
 badge: "天然由來100%｜維他命C誘導體｜抗氧保濕｜夏日適用", price: "HK$ 388",
 images: ["https://i.imgur.com/axj3yqt.png","https://i.imgur.com/SdBOKjS.png","https://i.imgur.com/IzSgnwJ.png","https://i.imgur.com/RCE3adj.png","https://i.imgur.com/0fJUpM5.png"],
 shortIntro: "植物修護．天然養膚",
@@ -634,7 +726,7 @@ ingredients: "Squalane, Simmondsia Chinensis (Jojoba) Seed Oil, Helianthus Annuu
 specs: "◆ 容量：30mL<br>◆ 製造國家：日本"
 },
 {
-id: "supmile-az-oil", brand: "Supmile", nameEn: "Botanical Care Oil AZ", nameZh: "植物舒緩美容油 AZ 30mL（舒緩抗痘型）", category: "supmile, summer",
+id: "supmile-az-oil", brand: "SUPMILE", nameEn: "Botanical Care Oil AZ", nameZh: "植物舒緩美容油 AZ 30mL（舒緩抗痘型）", category: "supmile, summer, skincare",
 badge: "100% 天然由來｜藍甘菊精華｜抗炎鎮靜｜敏弱暗瘡肌適用", price: "HK$ 388",
 images: ["https://i.imgur.com/fE3LwHY.png"],
 shortIntro: "天然藍甘菊精華，舒緩泛紅與痘痘肌",
@@ -645,7 +737,7 @@ ingredients: "Squalane, Olea Europaea (Olive) Fruit Oil, Helianthus Annuus (Sunf
 specs: "◆ 容量：30mL<br>◆ 製造國家：日本"
 },
 {
-id: "supmile-clay-wash", brand: "Supmile", nameEn: "Clay Wash 120g", nameZh: "礦物白泥潔面膏 120g（可作泥膜使用）", category: "supmile, summer",
+id: "supmile-clay-wash", brand: "SUPMILE", nameEn: "Clay Wash 120g", nameZh: "礦物白泥潔面膏 120g（可作泥膜使用）", category: "supmile, summer, skincare",
 badge: "天然來源成分98%｜潔面泥膜二合一｜毛孔護理｜7 大無添加", price: "HK$ 228",
 images: ["https://i.imgur.com/qNN11Ff.png","https://i.imgur.com/RIwEoz0.png"],
 shortIntro: "富含礦物質的細緻白泥，有效吸附老廢角質",
@@ -656,7 +748,29 @@ ingredients: "Kaolin, Water, Myristic Acid, Glycerin, Palmitic Acid, Potassium H
 specs: "◆ 容量：120g<br>◆ 製造國家：日本"
 },
 {
-id: "beige-bb-cream", brand: "beige+", nameEn: "SKIN VEIL BB (Ochre)", nameZh: "5 in 1 持妝 BB 霜 SPF40 PA+++ 30g（Ochre 自然色）", category: "beige, summer",
+id: "supmile-lip-balm-n", brand: "SUPMILE", nameEn: "Lip Balm N", nameZh: "植萃潤唇膏 N 無色 4g", category: "supmile, cosme",
+badge: "100% 天然來源成分｜無色護唇｜植萃修護｜7 大無添加", price: "HK$ 128",
+images: ["https://i.imgur.com/biS6WXA.jpeg","https://i.imgur.com/YdXHoO5.jpeg","https://i.imgur.com/bTONyxc.jpeg"],
+shortIntro: "護膚級植萃修護，滋潤乾燥雙唇",
+mainEffects: "深層滋潤 ✧ 修護乾燥 ✧ 柔軟唇部肌膚 ✧ 清新香氣",
+features: "✦ 護膚級植萃配方<br>以護膚思維調配的潤唇膏，添加胡蘿蔔根萃取、番茄果實萃取、洋甘菊花萃取與迷迭香葉萃取，調理唇部肌膚狀態。<br><br>✦ 石榴籽油滋潤<br>石榴籽油配合杏仁油、葵花籽油與大豆油等植物油，滋潤乾燥雙唇，回復柔軟觸感。<br><br>✦ 無色清爽・日夜適用<br>N 為無色款，不改變唇色，素顏、妝前打底或夜間厚敷皆適合。茶樹與葡萄柚精油帶來清新香氣。<br><br>✦ 100% 天然・7 大無添加<br>不含矽靈、防腐劑、乙醇、合成香料、合成著色劑、礦物油及石油系界面活性劑。",
+usage: "取適量均勻塗抹雙唇，乾燥時隨時補塗。",
+ingredients: "Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Methylheptyl Myristate, Behenyl Alcohol, Vegetable Oil, Copernicia Cerifera (Carnauba) Wax, Euphorbia Cerifera (Candelilla) Wax, Beeswax, Stearyl Alcohol, Cetyl Alcohol, Daucus Carota Sativa (Carrot) Root Extract, Solanum Lycopersicum (Tomato) Fruit/Leaf/Stem Extract, Chamomilla Recutita (Matricaria) Flower Extract, Rosmarinus Officinalis (Rosemary) Leaf Extract, Tocopherol, Glycine Soja (Soybean) Oil, Helianthus Annuus (Sunflower) Seed Oil, Punica Granatum Seed Oil, Prunus Armeniaca (Apricot) Kernel Oil, Citrus Grandis (Grapefruit) Peel Oil, Melaleuca Alternifolia (Tea Tree) Leaf Oil",
+specs: "◆ 容量：4g<br>◆ 製造國家：日本"
+},
+{
+id: "supmile-perfect-cream-ex", brand: "SUPMILE", nameEn: "Perfect Cream EX", nameZh: "Perfect Cream EX 面霜 30g", category: "supmile, skincare",
+badge: "100% 天然來源成分｜補骨脂酚｜彈潤緊緻｜7 大無添加", price: "HK$ 528",
+images: ["https://i.imgur.com/I3tTLQM.jpeg","https://i.imgur.com/DmsDDkY.jpeg"],
+shortIntro: "嚴選植萃美容成分，滋潤彈潤肌膚",
+mainEffects: "深層滋潤 ✧ 提升彈潤感 ✧ 調理肌膚狀態 ✧ 維持水潤光澤",
+features: "✦ 補骨脂酚溫和調理<br>萃取自豆科植物的天然成分，效用與視黃醇相近而刺激較溫和，具抗氧化作用，幫助調理肌膚更新節奏。<br><br>✦ 多重植萃彈潤成分<br>千日菊萃取、水飛薊萃取、山金車花萃取與康乃馨花萃取，支援肌膚彈潤與緊緻感，多角度照顧不同肌膚需要。<br><br>✦ 神經醯胺與玻尿酸保濕<br>神經醯胺 NP 配合透明質酸鈉與水解透明質酸，深入補水鎖水，維持肌膚水潤柔軟。<br><br>✦ 100% 天然・7 大無添加<br>不含矽靈、防腐劑、乙醇、合成香料、合成著色劑、礦物油及石油系界面活性劑。敏感肌亦可溫和使用，早晚護理皆適合。",
+usage: "取珍珠大小分量，均勻塗抹全臉；眼周與嘴角等細緻部位以指尖輕柔塗抹，關注部位可重複塗抹。",
+ingredients: "Water, Simmondsia Chinensis (Jojoba) Seed Oil, Helianthus Annuus (Sunflower) Seed Oil, Squalane, Propanediol, Hydrogenated Rapeseed Alcohol, Pentylene Glycol, Diglycerin, Butyrospermum Parkii (Shea) Butter, Glycerin, Cetyl Palmitate, Caprylic/Capric Triglyceride, Cetyl Phosphate, Glyceryl Stearate, Bakuchiol, Ceramide NP, Bisabolol, Acmella Oleracea Extract, Punica Granatum Fruit Extract, Silybum Marianum Extract, Arnica Montana Flower Extract, Dianthus Caryophyllus Flower Extract, Phytosteryl Macadamiate, Stearyl Glycyrrhetinate, Haematococcus Pluvialis Extract, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Cetyl Hydroxyproline Palmitamide, Glyceryl Glucoside, Citrulline, Arginine, Isostearic Acid, Trehalose, Xanthan Gum, Tocopherol, Citric Acid, Sodium Citrate, Caprylyl Glycol, Glyceryl Caprylate, Saccharide Isomerate, Butylene Glycol, Rosmarinus Officinalis (Rosemary) Leaf Extract",
+specs: "◆ 容量：30g<br>◆ 製造國家：日本"
+},
+{
+id: "beige-bb-cream", brand: "beige+", nameEn: "SKIN VEIL BB (Ochre)", nameZh: "5 in 1 持妝 BB 霜 SPF40 PA+++ 30g（Ochre 自然色）", category: "beige, summer, cosme",
 badge: "物理防曬｜敏感肌底妝｜自然透亮妝感｜肥皂可卸", price: "HK$ 248",
 images: ["https://i.imgur.com/P7ivpkx.png","https://i.imgur.com/xnhJVtV.png","https://i.imgur.com/NQ3bhmE.png"],
 shortIntro: "如美容液般輕盈的保養型底妝",
@@ -667,7 +781,7 @@ ingredients: "Water, Isopropyl Palmitate, Titanium Dioxide, Niacinamide, Propane
 specs: "◆ 容量：30g / 色號：Ochre<br>◆ 製造國家：日本"
 },
 {
-id: "beige-bb-pink", brand: "beige+", nameEn: "SKIN VEIL BB (Pink Ochre)", nameZh: "5 in 1 持妝 BB 霜 SPF40 PA+++ 30g（Pink Ochre 粉米色）", category: "beige, summer",
+id: "beige-bb-pink", brand: "beige+", nameEn: "SKIN VEIL BB (Pink Ochre)", nameZh: "5 in 1 持妝 BB 霜 SPF40 PA+++ 30g（Pink Ochre 粉米色）", category: "beige, summer, cosme",
 badge: "物理防曬｜修飾黃氣提亮｜敏感肌底妝｜肥皂可卸", price: "HK$ 248",
 images: ["https://i.imgur.com/P7ivpkx.png","https://i.imgur.com/xnhJVtV.png"],
 shortIntro: "提亮氣色，打造紅潤透亮原生肌",
@@ -678,7 +792,7 @@ ingredients: "Water, Isopropyl Palmitate, Titanium Dioxide, Niacinamide, Propane
 specs: "◆ 容量：30g / 色號：Pink Ochre<br>◆ 製造國家：日本"
 },
 {
-id: "beige-nano-mist", brand: "beige+", nameEn: "Nano Bubble Day Fix Mist", nameZh: "定妝補水噴霧（清爽型）45mL", category: "beige, summer",
+id: "beige-nano-mist", brand: "beige+", nameEn: "Nano Bubble Day Fix Mist", nameZh: "定妝補水噴霧（清爽型）45mL", category: "beige, summer, cosme",
 badge: "微細霧化｜妝後補水｜持妝抗汗｜油水平衡", price: "HK$ 198",
 images: ["https://i.imgur.com/i1GEoeN.png","https://i.imgur.com/LETcHx7.png","https://i.imgur.com/I5R5TvC.png","https://i.imgur.com/o2NCwY4.png"],
 shortIntro: "為妝容與肌膚同時補水的定妝噴霧",
@@ -689,7 +803,7 @@ ingredients: "Water, Dimethicone, Propanediol, BG, Diphenylsiloxy Phenylen Trime
 specs: "◆ 容量：45mL<br>◆ 製造國家：日本"
 },
 {
-id: "beige-mist-moist", brand: "beige+", nameEn: "Nano Bubble Fix Day Moist Mist (Moist Type)", nameZh: "奈米氣泡保濕定妝噴霧 45mL（高保濕型）", category: "beige, summer",
+id: "beige-mist-moist", brand: "beige+", nameEn: "Nano Bubble Fix Day Moist Mist (Moist Type)", nameZh: "奈米氣泡保濕定妝噴霧 45mL（高保濕型）", category: "beige, summer, cosme",
 badge: "雙層植萃油水｜高保濕定妝｜極細奈米氣泡｜乾燥及外油內乾肌適用", price: "HK$ 198",
 images: ["https://i.imgur.com/wygcFHw.jpeg","https://i.imgur.com/pMEsa8E.jpeg","https://i.imgur.com/Lsu3Yx5.jpeg"],
 shortIntro: "噴霧狀美容液，為乾燥肌與外油內乾肌鎖水",
@@ -700,7 +814,7 @@ ingredients: "Water, Dimethicone, Butylene Glycol, Propanediol, Diphenylsiloxy P
 specs: "◆ 容量：45mL<br>◆ 製造國家：日本"
 },
 {
-id: "beige-powder-lucent", brand: "beige+", nameEn: "Luminous Glow Powder (Lucent Beige)", nameZh: "煥采光澤蜜粉 6g（Lucent Beige 透亮米色）", category: "beige",
+id: "beige-powder-lucent", brand: "beige+", nameEn: "Luminous Glow Powder (Lucent Beige)", nameZh: "煥采光澤蜜粉 6g（Lucent Beige 透亮米色）", category: "beige, cosme",
 badge: "天然由來 99%｜煙醯胺 B3｜養膚柔焦｜肥皂可卸｜8 大無添加", price: "HK$ 328",
 images: ["https://i.imgur.com/eBX4t3f.jpeg","https://i.imgur.com/9szap0o.jpeg","https://i.imgur.com/X3c3eSS.jpeg"],
 shortIntro: "99% 天然由來成分，打造無瑕透明感的養膚蜜粉",
@@ -711,7 +825,7 @@ ingredients: "Talc, Mica, Titanium Dioxide, Silica, Alumina, Barium Sulfate, Mag
 specs: "◆ 容量：6g / 色號：Lucent Beige<br>◆ 製造國家：日本"
 },
 {
-id: "beige-powder-lilac", brand: "beige+", nameEn: "Luminous Glow Powder (Pale Lilac)", nameZh: "煥采光澤蜜粉 6g（Pale Lilac 丁香淡紫）", category: "beige",
+id: "beige-powder-lilac", brand: "beige+", nameEn: "Luminous Glow Powder (Pale Lilac)", nameZh: "煥采光澤蜜粉 6g（Pale Lilac 丁香淡紫）", category: "beige, cosme",
 badge: "天然由來 99%｜擊退黃氣暗沉｜極致透明感｜肥皂可卸｜8 大無添加", price: "HK$ 328",
 images: ["https://i.imgur.com/tZJFy8J.jpeg","https://i.imgur.com/GX0geDA.jpeg","https://i.imgur.com/X3c3eSS.jpeg"],
 shortIntro: "修飾黃氣，煥發透亮清透氣色",
@@ -722,7 +836,62 @@ ingredients: "Talc, Mica, Titanium Dioxide, Silica, Alumina, Barium Sulfate, Mag
 specs: "◆ 容量：6g / 色號：Pale Lilac<br>◆ 製造國家：日本"
 },
 {
-id: "mogans-shampoo", brand: "MOGANS", nameEn: "Medicinal Amino Acid Scalp Care Shampoo", nameZh: "草花 藥用氨基酸頭皮護理洗髮水 300mL [醫藥部外品]", category: "other",
+id: "beige-palette-sunny-orange", brand: "beige+", nameEn: "Contrast Layer Colour (Sunny Orange)", nameZh: "多用途彩妝眼影盤（Sunny Orange）", category: "beige, cosme",
+badge: "90% 以上天然由來｜遮瑕・眼影・胭脂・修容・光影｜肥皂可卸", price: "HK$ 298",
+images: ["https://i.imgur.com/JJEWa6l.jpg","https://i.imgur.com/7Ql4jas.jpg","https://i.imgur.com/vNumxxL.jpg"],
+shortIntro: "一盤完成遮瑕、立體修容與光影",
+mainEffects: "遮蓋暗沉 ✧ 立體修容 ✧ 自然光澤 ✧ 一盤多用",
+features: "✦ 一盤多用途<br>遮瑕膏兩色、修容兩色與光影一色，Sunny Orange 包括橙色與奶油黃遮瑕、胡桃木與駝色修容及香檳金光影，可用作遮瑕、眼影、胭脂、眉粉、修容及光影，一盤完成立體妝容。<br><br>✦ 90% 以上天然由來成分<br>天然由來成分達 90% 以上，化妝同時護膚，敏感肌日常使用亦感安心。<br><br>✦ 煙酰胺與有機植物油<br>添加煙酰胺及有機荷荷巴油、橄欖果油，於上妝同時滋潤調理肌膚。<br><br>✦ 八大無添加・肥皂可卸<br>不含防腐劑、矽靈、酒精、紫外線吸收劑、礦物油、石油系界面活性劑、合成香料及合成着色料，一般潔面即可卸除。",
+usage: "以指腹或刷具取適量，塗抹於眼周、面頰及需要修飾的部位。",
+ingredients: "〈遮瑕膏〉Hexyldecyl Isostearate, Caprylic/Capric Triglyceride, Polyglyceryl-2 Triisostearate, Cellulose, Synthetic Wax, Helianthus Annuus (Sunflower) Seed Wax, Beeswax, Polyglyceryl-2 Oleate, Niacinamide, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Ethylene/Propylene Copolymer, Polyglyceryl-2 Diisostearate, Hydrogenated Castor Oil Dimer Dilinoleate, Pentylene Glycol, Ethylhexylglycerin, Copernicia Cerifera (Carnauba) Wax, Tocopherol, Titanium Dioxide, Mica, Iron Oxides, Zinc Oxide, Aluminum Hydroxide<br>〈光影及修容〉Talc, Cetyl Ethylhexanoate, Silica, Diisostearyl Malate, Hydrogenated Polyisobutene, Cellulose, 1,2-Hexanediol, Calcium Carbonate, Niacinamide, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Sorbitan Isostearate, Hydrogenated Castor Oil Dimer Dilinoleate, Tocopherol, Isostearyl Sebacate, Disodium Stearoyl Glutamate, Isododecane, Mica, Synthetic Fluorphlogopite, Titanium Dioxide, Iron Oxides, Tin Oxide, Aluminum Hydroxide",
+specs: "◆ 色號：Sunny Orange<br>◆ 製造國家：日本"
+},
+{
+id: "beige-palette-bonny-pink", brand: "beige+", nameEn: "Contrast Layer Colour (Bonny Pink)", nameZh: "多用途彩妝眼影盤（Bonny Pink）", category: "beige, cosme",
+badge: "90% 以上天然由來｜遮瑕・眼影・胭脂・修容・光影｜肥皂可卸", price: "HK$ 298",
+images: ["https://i.imgur.com/JJEWa6l.jpg","https://i.imgur.com/PN4axkR.jpg","https://i.imgur.com/8uSZI0G.jpg"],
+shortIntro: "一盤完成遮瑕、立體修容與光影",
+mainEffects: "遮蓋暗沉 ✧ 立體修容 ✧ 自然光澤 ✧ 一盤多用",
+features: "✦ 一盤多用途<br>遮瑕膏兩色、修容兩色與光影一色，Bonny Pink 包括淡橙與自然米色遮瑕、陶土與可可啡修容及透亮粉光影，可用作遮瑕、眼影、胭脂、眉粉、修容及光影，一盤完成立體妝容。<br><br>✦ 90% 以上天然由來成分<br>天然由來成分達 90% 以上，化妝同時護膚，敏感肌日常使用亦感安心。<br><br>✦ 煙酰胺與有機植物油<br>添加煙酰胺及有機荷荷巴油、橄欖果油，於上妝同時滋潤調理肌膚。<br><br>✦ 八大無添加・肥皂可卸<br>不含防腐劑、矽靈、酒精、紫外線吸收劑、礦物油、石油系界面活性劑、合成香料及合成着色料，一般潔面即可卸除。",
+usage: "以指腹或刷具取適量，塗抹於眼周、面頰及需要修飾的部位。",
+ingredients: "〈遮瑕膏〉Hexyldecyl Isostearate, Caprylic/Capric Triglyceride, Polyglyceryl-2 Triisostearate, Cellulose, Synthetic Wax, Helianthus Annuus (Sunflower) Seed Wax, Beeswax, Polyglyceryl-2 Oleate, Niacinamide, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Ethylene/Propylene Copolymer, Polyglyceryl-2 Diisostearate, Hydrogenated Castor Oil Dimer Dilinoleate, Pentylene Glycol, Ethylhexylglycerin, Copernicia Cerifera (Carnauba) Wax, Tocopherol, Titanium Dioxide, Mica, Iron Oxides, Zinc Oxide, Aluminum Hydroxide<br>〈光影及修容〉Talc, Cetyl Ethylhexanoate, Silica, Diisostearyl Malate, Hydrogenated Polyisobutene, Cellulose, 1,2-Hexanediol, Calcium Carbonate, Niacinamide, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Sorbitan Isostearate, Hydrogenated Castor Oil Dimer Dilinoleate, Tocopherol, Isostearyl Sebacate, Disodium Stearoyl Glutamate, Isododecane, Mica, Synthetic Fluorphlogopite, Titanium Dioxide, Iron Oxides, Tin Oxide, Aluminum Hydroxide",
+specs: "◆ 色號：Bonny Pink<br>◆ 製造國家：日本"
+},
+{
+id: "beige-lip-197-pomme", brand: "beige+", nameEn: "Rouge Gloss (197 pomme)", nameZh: "雙頭唇彩 197 pomme 成熟紅", category: "beige, cosme",
+badge: "雙頭唇蜜＋半霧面唇膏｜90% 以上天然由來｜高保濕高貼膚｜六大無添加", price: "HK$ 178",
+images: ["https://i.imgur.com/G5ZnmUl.jpg","https://i.imgur.com/3wW3PP5.jpg","https://i.imgur.com/PJfBtNd.jpg","https://i.imgur.com/V1SHf0f.jpg","https://i.imgur.com/blRANK1.jpg","https://i.imgur.com/0llLM1D.jpg"],
+shortIntro: "豐唇唇蜜與半霧面唇膏，一支兩用",
+mainEffects: "豐潤光澤 ✧ 半霧面妝感 ✧ 高保濕 ✧ 可作胭脂",
+features: "✦ 雙頭設計・一支多用<br>一端為豐唇效果唇蜜，另一端為半霧面唇膏，可作胭脂使用；洗練成熟的紅色，唇蜜不含閃粉；單用或疊塗皆可，變化不同妝感。<br><br>✦ 90% 以上天然由來成分<br>以天然由來成分為基底，添加透明質酸、橄欖果油、荷荷巴種子油、乳木果油及摩洛哥堅果油等保濕美容成分，高保濕、高貼膚。<br><br>✦ 六大無添加<br>不含酒精、防腐劑、環境負荷成分、紫外線吸收劑、礦物油及合成香料。",
+usage: "唇蜜與半霧面唇膏可分別使用，或先塗半霧面唇膏再疊加唇蜜；半霧面一端亦可輕點面頰作胭脂。",
+ingredients: "〈半霧面唇膏〉Mica, Caprylic/Capric Triglyceride, Isododecane, Triethylhexanoin, Dimethicone, Diisostearyl Malate, Dextrin Palmitate, Dimethicone/Vinyl Dimethicone Crosspolymer, Diphenylsiloxy Phenyl Trimethicone, Dextrin Palmitate/Ethylhexanoate, Disteardimonium Hectorite, Ascorbyl Tetraisopalmitate, Retinyl Palmitate, Zea Mays (Corn) Oil, Silica Dimethyl Silylate, Sorbitan Sesquiisostearate, Propylene Carbonate, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Butyrospermum Parkii (Shea) Butter, Argania Spinosa Kernel Oil, Tocopherol, (+/-) Titanium Dioxide, Iron Oxides, Carmine, Ultramarines, Aluminum Hydroxide<br>〈唇蜜〉Diisostearyl/Phytosteryl Dimer Dilinoleate, Polyglyceryl-2 Isostearate/Dimer Dilinoleate Copolymer, Octyldodecanol, Caprylic/Capric Triglyceride, Polyglyceryl-2 Triisostearate, Dextrin Palmitate, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Silica Dimethyl Silylate, Retinyl Palmitate, Zea Mays (Corn) Oil, Sodium Hyaluronate, Ascorbyl Tetraisopalmitate, Rosa Centifolia Flower Extract, Hydrolyzed Collagen, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Butyrospermum Parkii (Shea) Butter, Argania Spinosa Kernel Oil, Tocopherol, Simethicone, Water, Butylene Glycol, Vanillyl Butyl Ether, (+/-) Titanium Dioxide, Iron Oxides, Mica, Carmine, Ultramarines, Silica, Synthetic Fluorphlogopite, Tin Oxide",
+specs: "◆ 色號：197 pomme<br>◆ 製造國家：日本"
+},
+{
+id: "beige-lip-274-nina", brand: "beige+", nameEn: "Rouge Gloss (274 nina)", nameZh: "雙頭唇彩 274 nina 優雅粉", category: "beige, cosme",
+badge: "雙頭唇蜜＋半霧面唇膏｜90% 以上天然由來｜高保濕高貼膚｜六大無添加", price: "HK$ 178",
+images: ["https://i.imgur.com/G5ZnmUl.jpg","https://i.imgur.com/Lg684WR.jpg","https://i.imgur.com/PJfBtNd.jpg","https://i.imgur.com/V1SHf0f.jpg","https://i.imgur.com/blRANK1.jpg","https://i.imgur.com/0llLM1D.jpg"],
+shortIntro: "豐唇唇蜜與半霧面唇膏，一支兩用",
+mainEffects: "豐潤光澤 ✧ 半霧面妝感 ✧ 高保濕 ✧ 可作胭脂",
+features: "✦ 雙頭設計・一支多用<br>一端為豐唇效果唇蜜，另一端為半霧面唇膏，可作胭脂使用；優雅柔和的粉色，唇蜜含細緻閃粉；單用或疊塗皆可，變化不同妝感。<br><br>✦ 90% 以上天然由來成分<br>以天然由來成分為基底，添加透明質酸、橄欖果油、荷荷巴種子油、乳木果油及摩洛哥堅果油等保濕美容成分，高保濕、高貼膚。<br><br>✦ 六大無添加<br>不含酒精、防腐劑、環境負荷成分、紫外線吸收劑、礦物油及合成香料。",
+usage: "唇蜜與半霧面唇膏可分別使用，或先塗半霧面唇膏再疊加唇蜜；半霧面一端亦可輕點面頰作胭脂。",
+ingredients: "〈半霧面唇膏〉Mica, Caprylic/Capric Triglyceride, Isododecane, Triethylhexanoin, Dimethicone, Diisostearyl Malate, Dextrin Palmitate, Dimethicone/Vinyl Dimethicone Crosspolymer, Diphenylsiloxy Phenyl Trimethicone, Dextrin Palmitate/Ethylhexanoate, Disteardimonium Hectorite, Ascorbyl Tetraisopalmitate, Retinyl Palmitate, Zea Mays (Corn) Oil, Silica Dimethyl Silylate, Sorbitan Sesquiisostearate, Propylene Carbonate, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Butyrospermum Parkii (Shea) Butter, Argania Spinosa Kernel Oil, Tocopherol, (+/-) Titanium Dioxide, Iron Oxides, Carmine, Ultramarines, Aluminum Hydroxide<br>〈唇蜜〉Diisostearyl/Phytosteryl Dimer Dilinoleate, Polyglyceryl-2 Isostearate/Dimer Dilinoleate Copolymer, Octyldodecanol, Caprylic/Capric Triglyceride, Polyglyceryl-2 Triisostearate, Dextrin Palmitate, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Silica Dimethyl Silylate, Retinyl Palmitate, Zea Mays (Corn) Oil, Sodium Hyaluronate, Ascorbyl Tetraisopalmitate, Rosa Centifolia Flower Extract, Hydrolyzed Collagen, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Butyrospermum Parkii (Shea) Butter, Argania Spinosa Kernel Oil, Tocopherol, Simethicone, Water, Butylene Glycol, Vanillyl Butyl Ether, (+/-) Titanium Dioxide, Iron Oxides, Mica, Carmine, Ultramarines, Silica, Synthetic Fluorphlogopite, Tin Oxide",
+specs: "◆ 色號：274 nina<br>◆ 製造國家：日本"
+},
+{
+id: "beige-lip-164-fee", brand: "beige+", nameEn: "Rouge Gloss (164 fee)", nameZh: "雙頭唇彩 164 fee 清新橙", category: "beige, cosme",
+badge: "雙頭唇蜜＋半霧面唇膏｜90% 以上天然由來｜高保濕高貼膚｜六大無添加", price: "HK$ 178",
+images: ["https://i.imgur.com/G5ZnmUl.jpg","https://i.imgur.com/yB6RFmd.jpg","https://i.imgur.com/PJfBtNd.jpg","https://i.imgur.com/V1SHf0f.jpg","https://i.imgur.com/blRANK1.jpg","https://i.imgur.com/0llLM1D.jpg"],
+shortIntro: "豐唇唇蜜與半霧面唇膏，一支兩用",
+mainEffects: "豐潤光澤 ✧ 半霧面妝感 ✧ 高保濕 ✧ 可作胭脂",
+features: "✦ 雙頭設計・一支多用<br>一端為豐唇效果唇蜜，另一端為半霧面唇膏，可作胭脂使用；清新明亮的橙色，唇蜜含細緻閃粉；單用或疊塗皆可，變化不同妝感。<br><br>✦ 90% 以上天然由來成分<br>以天然由來成分為基底，添加透明質酸、橄欖果油、荷荷巴種子油、乳木果油及摩洛哥堅果油等保濕美容成分，高保濕、高貼膚。<br><br>✦ 六大無添加<br>不含酒精、防腐劑、環境負荷成分、紫外線吸收劑、礦物油及合成香料。",
+usage: "唇蜜與半霧面唇膏可分別使用，或先塗半霧面唇膏再疊加唇蜜；半霧面一端亦可輕點面頰作胭脂。",
+ingredients: "〈半霧面唇膏〉Mica, Caprylic/Capric Triglyceride, Isododecane, Triethylhexanoin, Dimethicone, Diisostearyl Malate, Dextrin Palmitate, Dimethicone/Vinyl Dimethicone Crosspolymer, Diphenylsiloxy Phenyl Trimethicone, Dextrin Palmitate/Ethylhexanoate, Disteardimonium Hectorite, Ascorbyl Tetraisopalmitate, Retinyl Palmitate, Zea Mays (Corn) Oil, Silica Dimethyl Silylate, Sorbitan Sesquiisostearate, Propylene Carbonate, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Butyrospermum Parkii (Shea) Butter, Argania Spinosa Kernel Oil, Tocopherol, (+/-) Titanium Dioxide, Iron Oxides, Carmine, Ultramarines, Aluminum Hydroxide<br>〈唇蜜〉Diisostearyl/Phytosteryl Dimer Dilinoleate, Polyglyceryl-2 Isostearate/Dimer Dilinoleate Copolymer, Octyldodecanol, Caprylic/Capric Triglyceride, Polyglyceryl-2 Triisostearate, Dextrin Palmitate, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Silica Dimethyl Silylate, Retinyl Palmitate, Zea Mays (Corn) Oil, Sodium Hyaluronate, Ascorbyl Tetraisopalmitate, Rosa Centifolia Flower Extract, Hydrolyzed Collagen, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Butyrospermum Parkii (Shea) Butter, Argania Spinosa Kernel Oil, Tocopherol, Simethicone, Water, Butylene Glycol, Vanillyl Butyl Ether, (+/-) Titanium Dioxide, Iron Oxides, Mica, Carmine, Ultramarines, Silica, Synthetic Fluorphlogopite, Tin Oxide",
+specs: "◆ 色號：164 fee<br>◆ 製造國家：日本"
+},
+{
+id: "mogans-shampoo", brand: "MOGANS", nameEn: "Medicinal Amino Acid Scalp Care Shampoo", nameZh: "草花 藥用氨基酸頭皮護理洗髮水 300mL [醫藥部外品]", category: "other, haircare",
 badge: "日本醫藥部外品認證｜99% 天然植萃｜無矽靈蓬鬆｜甘草酸二鉀", price: "HK$ 198",
 images: ["https://i.imgur.com/yLSPC0Y.png","https://i.imgur.com/3ZQh86r.png","https://i.imgur.com/fUHffjk.png"],
 shortIntro: "藥用級頭皮護理 — 洗頭同時調理頭皮<br><br>專為頭皮屑、痕癢與出油問題而設的藥用洗髮水。以日本法規許可最高含量的甘草酸二鉀調理頭皮，配合全氨基酸潔淨配方與 15 種氨基酸修護，洗後髮根清爽蓬鬆、不扁塌。99% 以上植萃成分，無矽靈，敏感頭皮亦可使用。",
@@ -733,7 +902,7 @@ ingredients: "Dipotassium Glycyrrhizate, Sodium Lauroyl Methyl Beta-Alaninate, C
 specs: "◆ 容量：300mL<br>◆ 製造國家：日本<br>◆ 保存期限：未開封 3 年｜開封後建議 3 個月內使用完畢（以確保最佳護理活性）"
 },
 {
-id: "mogans-conditioner", brand: "MOGANS", nameEn: "Medicinal Amino Acid Scalp Care Treatment", nameZh: "草花 藥用氨基酸頭皮修護護髮乳 300mL [醫藥部外品]", category: "other",
+id: "mogans-conditioner", brand: "MOGANS", nameEn: "Medicinal Amino Acid Scalp Care Treatment", nameZh: "草花 藥用氨基酸頭皮修護護髮乳 300mL [醫藥部外品]", category: "other, haircare",
 badge: "日本醫藥部外品認證｜99% 天然植萃｜可按摩頭皮｜甘草酸二鉀", price: "HK$ 298",
 images: ["https://i.imgur.com/U9odz9A.png","https://i.imgur.com/dPipWdp.png","https://i.imgur.com/CcmxxcZ.jpeg"],
 shortIntro: "可以按摩頭皮的護髮乳 — 頭皮與髮絲雙重護理<br><br>一般護髮乳需避開頭皮，此款藥用護髮乳專為調理頭皮而設：可直接塗抹並按摩頭皮，舒緩不適，同時以氨基酸修復受損髮絲的毛鱗片，洗後清爽順滑、不黏膩。",
@@ -744,7 +913,7 @@ ingredients: "Dipotassium Glycyrrhizate, Hydrogenated Rapeseed Alcohol, Behenyl 
 specs: "◆ 容量：300mL<br>◆ 製造國家：日本<br>◆ 保存期限：未開封 3 年｜開封後建議 3 個月內使用完畢（以確保藥用成分活性）"
 },
 {
-id: "soel-uv-base", brand: "soel", nameEn: "Living Oil UV Skin Base", nameZh: "透亮防曬底霜 SPF31 PA+++ 50g", category: "soel, summer",
+id: "soel-uv-base", brand: "soel", nameEn: "Living Oil UV Skin Base", nameZh: "透亮防曬底霜 SPF31 PA+++ 50g", category: "soel, summer, cosme",
 badge: "SPF31 PA+++｜物理防曬｜抗藍光微塵｜肥皂可卸", price: "HK$ 298",
 images: ["https://i.imgur.com/DxpekK7.png","https://i.imgur.com/L7Sk1qA.png","https://i.imgur.com/wIJzUrR.png"],
 shortIntro: "以「肌膚保養延伸」為概念的修護防曬",
@@ -822,7 +991,7 @@ const BRANDS = {
 "soel": { name: "soel", brandName: "soel", hero: "https://i.imgur.com/iFwmbdC.png",
 intro: "來自福岡縣久留米的有機護膚品牌。soel 深信肌膚不需要多餘的成分 — 招牌有機芝麻油以 15–17°C 低溫石臼慢磨，只取首道壓搾最珍貴的 20–30%，完整保留芝麻素與天然維他命 E。整個 LIVING-OIL 系列圍繞一個理念：洗臉後先油後水，以一瓶好油作導入，其後的保養才更易吸收。",
 points: ["一番搾低溫石磨", "有機認證芝麻油", "洗臉後第一步導入"] },
-"supmile": { name: "Supmile", brandName: "Supmile", hero: "https://i.imgur.com/ghZizwU.png",
+"supmile": { name: "SUPMILE", brandName: "SUPMILE", hero: "https://i.imgur.com/ghZizwU.png",
 intro: "以「肌膚食譜」為理念嘅日本植萃品牌：全系列 100% 天然來源成分，按肌膚需要精準配比，不添加多餘成分。透過簡單、低負擔的日常保養，令肌膚重拾穩定與細緻。",
 points: ["100% 天然來源成分", "不含酒精・無人工香料", "零化學合成（無石油系界面活性劑、Paraben、矽靈）", "包裝標明使用期限，新鮮度透明"] },
 "beige": { name: "beige+", brandName: "beige+", hero: "https://i.imgur.com/LsdBK8E.png",
@@ -836,15 +1005,44 @@ intro: "專為睡眠質素欠佳的都市人而設的日本夜間修復飲品。
 points: ["500mg GABA＋L-茶氨酸", "1,000 億 EC-12 益生菌＋106 種植物發酵精華", "無咖啡因、無藥物依賴"] }
 };
 
-function openBrand(key, updateHistory = true) {
+
+// --- Navigation history: back returns to previous context (brand / category / All Products / home) ---
+const FILTER_LABELS = { all:'首頁', summer:'Best for Summer', soel:'soel', supmile:'SUPMILE', beige:'beige+', skincare:'SKIN CARE', haircare:'HAIR CARE', bodycare:'BODY CARE', cosme:'COSME', mind:'MIND' };
+let currentFilter = 'all';
+let navStack = [];
+let currentView = { kind:'home', pageId:'home-page', filter:'all', label:'首頁', scrollY:0 };
+function snapshotView(){ return Object.assign({}, currentView, { filter: currentFilter, scrollY: window.scrollY }); }
+function pushNav(){
+  const snap = snapshotView();
+  const top = navStack[navStack.length-1];
+  if (top && top.kind===snap.kind && top.pageId===snap.pageId && top.brandKey===snap.brandKey && top.productId===snap.productId && top.filter===snap.filter) { navStack[navStack.length-1]=snap; return; }
+  navStack.push(snap);
+}
+function backLabel(){ const prev = navStack[navStack.length-1]; return prev ? '返回 ' + prev.label : '返回首頁'; }
+function refreshBackLabels(){ document.querySelectorAll('.back-label').forEach(el => { el.textContent = backLabel(); }); }
+function restoreScroll(y){ requestAnimationFrame(() => window.scrollTo(0, y || 0)); }
+function goBack(){
+  const prev = navStack.pop();
+  if (!prev) { openPage('home-page', true, true); return; }
+  if (prev.kind === 'brand') { openBrand(prev.brandKey, false, true); }
+  else if (prev.kind === 'product') { openDetail(prev.productId, false, true); }
+  else if (prev.kind === 'journal-article') { openJournalArticle(prev.journalId, false, true); }
+  else { openPage(prev.pageId || 'home-page', false, true); if ((prev.pageId||'home-page')==='home-page') { const btn=document.querySelector('.product-tab[data-cat="'+(prev.filter||'all')+'"]'); filterList(prev.filter||'all', btn); } }
+  currentView = prev;
+  refreshBackLabels();
+  restoreScroll(prev.scrollY);
+}
+
+function openBrand(key, updateHistory = true, fromRestore = false) {
+if (updateHistory && !fromRestore) pushNav();
 const b = BRANDS[key];
 if (!b) return;
 const items = PRODUCTS.filter(p => p.brand === b.brandName);
 document.getElementById('brand-content-area').innerHTML = `
 <div class="container mx-auto max-w-5xl px-5 py-6 pt-10">
-<button onclick="openPage('home-page')" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
+<button onclick="goBack()" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-返回首頁
+<span class="back-label">${backLabel()}</span>
 </button>
 <div class="bg-white border border-[#efeae1] rounded-lg shadow-sm overflow-hidden mb-10">
 <div class="w-full bg-[#f5f2ec] flex justify-center items-center">
@@ -865,6 +1063,7 @@ ${b.points.map(pt => `<span class="badge-tag">${pt}</span>`).join('')}
 `;
 hideAllPages();
 document.getElementById('brand-page').style.display = 'block';
+currentView = { kind:'brand', pageId:'brand-page', brandKey:key, filter:currentFilter, label:b.name, scrollY:0 };
 window.scrollTo(0, 0);
 updateSEO({
   title: `${b.name} 品牌介紹`,
@@ -900,8 +1099,13 @@ const BRAND_INTROS = {
 "all": "嚴選日本高品質護膚選品，為你帶來純淨、低負擔的保養體驗。",
 "summer": "<strong>Best for Summer ☀️</strong><br>為炎炎夏日嚴選的清爽護膚與防曬底妝，輕盈保濕不黏膩，讓肌膚在悶熱天氣依然保持透亮穩定。",
 "soel": "<strong>soel</strong><br>專注於植物油與天然精華萃取的護膚品牌。以講究的「一番搾」工藝，保留植物最強大的抗氧生命力，喚醒肌膚原有的健康與平衡。",
-"supmile": "<strong>Supmile</strong><br>堅持 100% 天然由來成分與 7 大無添加。專為敏感、乾燥及不穩定肌膚設計，提供極致溫敏、絕對安心的純淨修護體驗。",
-"beige": "<strong>beige+</strong><br>專為敏感肌而設的保養型底妝品牌。完美結合高濃度美容液與物理防禦功能，打造低負擔、會呼吸的透亮自然妝感。"
+"supmile": "<strong>SUPMILE</strong><br>堅持 100% 天然由來成分與 7 大無添加。專為敏感、乾燥及不穩定肌膚設計，提供極致溫敏、絕對安心的純淨修護體驗。",
+"beige": "<strong>beige+</strong><br>專為敏感肌而設的保養型底妝品牌。完美結合高濃度美容液與物理防禦功能，打造低負擔、會呼吸的透亮自然妝感。",
+"skincare": "<strong>SKIN CARE</strong><br>由潔面、導入到深層修護，為面部肌膚而設的純淨護膚選品。",
+"cosme": "<strong>COSME</strong><br>保養型底妝與彩妝，低負擔、自然透亮，化妝同時呵護肌膚。",
+"haircare": "<strong>HAIR CARE</strong><br>由頭皮洗護到髮尾滋養，讓秀髮回復柔順光澤。",
+"bodycare": "<strong>BODY CARE</strong><br>護手、身體潤膚與私密護理，讓全身得到溫和滋養。",
+"mind": "<strong>MIND</strong><br>由內而外調養身心，睡前一杯，回復平衡與安定。<br><a href=\"javascript:void(0)\" onclick=\"openJournalArticle('insomnia-guide')\" style=\"color:#8fa07a;text-decoration:underline\">閱讀 Journal：香港都市人失眠全攻略</a>"
 };
 
 const listArea = document.getElementById('product-list');
@@ -936,7 +1140,8 @@ bannerInterval = setInterval(() => { showBanner((currentBanner + 1) % slides.len
 }
 function goToBanner(index) { clearInterval(bannerInterval); showBanner(index); startBannerAutoPlay(); }
 function bannerClick(category) {
-openPage('home-page');
+if (currentView.kind !== 'home') pushNav();
+openPage('home-page', false, true);
 const btn = document.querySelector(`.product-tab[data-cat="${category}"]`);
 if (btn) filterList(category, btn);
 const target = document.querySelector('#products-section');
@@ -944,8 +1149,24 @@ if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.s
 }
 window.addEventListener('resize', updateBannersSrc);
 
+
+function toggleMenuCategories() {
+const list = document.getElementById('menuCategoriesList');
+const toggle = document.getElementById('menuCategoriesToggle');
+const isOpen = list.classList.toggle('open');
+toggle.classList.toggle('open', isOpen);
+toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+function categoryClick(cat) {
+if (currentView.kind !== 'home') pushNav();
+openPage('home-page', false, true);
+const btn = document.querySelector(`.product-tab[data-cat="${cat}"]`);
+filterList(cat, btn);
+const target = document.querySelector('#products-section');
+if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 60, behavior: 'smooth' });
+}
 function renderRanking() {
-const rankingIds = ["anmin-kombucha","soel-oil","beige-bb-cream","beige-nano-mist","soel-serum"];
+const rankingIds = ["soel-serum","soel-cream","soel-oil","soel-hand-cream"];
 rankingArea.innerHTML = rankingIds.map((id, index) => {
 const p = PRODUCTS.find(x => x.id === id);
 return `<div class="ranking-card flex-shrink-0 w-[140px] md:w-[180px]" onclick="openDetail('${p.id}')">
@@ -985,7 +1206,11 @@ if (subProductList) subProductList.innerHTML = html;
 }
 
 function filterList(cat, btn) {
+currentFilter = cat;
+if (currentView.kind === 'home') currentView = { kind:'home', pageId:'home-page', filter:cat, label:FILTER_LABELS[cat] || '首頁', scrollY:window.scrollY };
 document.querySelectorAll('.product-tab').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('.category-link').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+document.querySelectorAll('.menu-category-link').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
 if (btn) btn.classList.add('active');
 const filtered = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category.includes(cat));
 renderList(filtered);
@@ -996,7 +1221,8 @@ setTimeout(() => { introBox.innerHTML = BRAND_INTROS[cat]; introBox.style.opacit
 }
 }
 
-function openDetail(id, updateHistory = true) {
+function openDetail(id, updateHistory = true, fromRestore = false) {
+if (updateHistory && !fromRestore) pushNav();
 const p = PRODUCTS.find(x => x.id === id);
 if (!p) return;
 
@@ -1009,9 +1235,9 @@ const accHTML = (title, content) => content ? `<details class="prod-details" ope
 
 detailArea.innerHTML = `
 <div class="container mx-auto max-w-5xl px-4 py-6">
-<button onclick="openPage('home-page')" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-6">
+<button onclick="goBack()" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-6">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-返回目錄
+<span class="back-label">${backLabel()}</span>
 </button>
 <div class="md:grid md:grid-cols-2 md:gap-12 items-start">
 <div class="md:sticky md:top-24">
@@ -1025,7 +1251,7 @@ detailArea.innerHTML = `
 <div class="pt-6 md:pt-0">
 <div class="detail-badges">${badgeTags}</div>
 <h3 class="text-[12px] font-serif text-[#7a6f68] uppercase tracking-widest mb-1">${p.nameEn}</h3>
-<h1 class="text-[24px] md:text-[28px] font-bold leading-snug mb-3"><span class="capitalize">${p.brand}</span> ${p.nameZh}</h1>
+<h1 class="text-[24px] md:text-[28px] font-bold leading-snug mb-3"><span>${p.brand}</span> ${p.nameZh}</h1>
 <div class="hidden md:flex items-center gap-6 mb-6">
 <span class="text-[26px] font-bold price-text text-[var(--price)]">${p.price}</span>
 <a href="https://wa.me/85261960881?text=${encodeURIComponent('我想訂購 ' + p.nameZh)}" target="_blank" class="btn-wa-attractive px-8 py-3 text-[15px]">
@@ -1056,6 +1282,7 @@ WhatsApp 訂購
 
 hideAllPages();
 document.getElementById('product-page').style.display = 'block';
+currentView = { kind:'product', pageId:'product-page', productId:id, filter:currentFilter, label:p.nameZh, scrollY:0 };
 window.scrollTo(0, 0);
 
 const numericPrice = p.price ? p.price.replace(/[^0-9]/g, '') : "0";
@@ -1111,9 +1338,9 @@ document.getElementById('lightbox').classList.remove('active');
 function renderJournalList() {
 document.getElementById('journal-content-area').innerHTML = `
 <div class="container mx-auto max-w-3xl px-5 py-6 pt-10">
-<button onclick="openPage('home-page')" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
+<button onclick="goBack()" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-返回首頁
+<span class="back-label">${backLabel()}</span>
 </button>
 <div class="text-center mb-10">
 <p class="text-[11px] tracking-[0.35em] uppercase text-[#b3c1a1] font-serif mb-2">Cool House</p>
@@ -1141,15 +1368,16 @@ ${JOURNALS.map(j => `
 `;
 }
 
-function openJournalArticle(id, updateHistory = true) {
+function openJournalArticle(id, updateHistory = true, fromRestore = false) {
+if (updateHistory && !fromRestore) pushNav();
 const j = JOURNALS.find(x => x.id === id);
 if (!j) return;
 
 document.getElementById('journal-article-area').innerHTML = `
 <div class="container mx-auto max-w-3xl px-5 py-6 pt-10 pb-20">
-<button onclick="openPage('journal-page', false);" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
+<button onclick="goBack()" class="text-[#666] text-[15px] font-medium flex items-center gap-1 hover:text-[#2c2420] transition outline-none mb-8">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-返回 Journal
+<span class="back-label">${backLabel()}</span>
 </button>
 <div class="text-center mb-12">
 <p class="text-[11px] tracking-[0.35em] uppercase text-[#b3c1a1] font-serif mb-3">Cool House Journal · ${j.date}</p>
@@ -1163,6 +1391,7 @@ document.getElementById('journal-article-area').innerHTML = `
 
 hideAllPages();
 document.getElementById('journal-article-page').style.display = 'block';
+currentView = { kind:'journal-article', pageId:'journal-article-page', journalId:id, filter:currentFilter, label:'Journal', scrollY:0 };
 window.scrollTo(0, 0);
 
 const articleSchema = {
@@ -1186,7 +1415,11 @@ updateSEO({
 if (updateHistory) window.history.pushState({ type: 'journal-article', id }, '', '?journal=' + id);
 }
 
-function openPage(pageId, updateHistory = true) {
+function openPage(pageId, updateHistory = true, fromRestore = false) {
+if (updateHistory && !fromRestore) {
+  if (pageId === 'home-page') { navStack = []; }
+  else if (currentView.pageId !== pageId) pushNav();
+}
 document.getElementById('sideMenu').classList.remove('active');
 document.getElementById('menuOverlay').classList.remove('active');
 
@@ -1195,6 +1428,9 @@ if (pageId === 'journal-page') renderJournalList();
 hideAllPages();
 const targetPage = document.getElementById(pageId);
 if (targetPage) targetPage.style.display = 'block';
+const PAGE_LABELS = { 'home-page': FILTER_LABELS[currentFilter] || '首頁', 'products-page':'All Products', 'journal-page':'Journal', 'our-story-page':'Our Story', 'reviews-page':'Customer Reviews', 'faq-page':'FAQ' };
+currentView = { kind: pageId==='home-page' ? 'home' : 'page', pageId: pageId, filter: currentFilter, label: PAGE_LABELS[pageId] || '首頁', scrollY: 0 };
+refreshBackLabels();
 window.scrollTo(0, 0);
 
 const pageTitles = {
